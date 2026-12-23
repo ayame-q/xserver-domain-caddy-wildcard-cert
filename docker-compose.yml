@@ -1,0 +1,21 @@
+services:
+  caddy:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      XSERVER_DOMAIN_API_TOKEN: ${XSERVER_DOMAIN_API_TOKEN:?set XSERVER_DOMAIN_API_TOKEN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      ACME_CA: ${ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+    name: ${CADDY_DATA_VOLUME:-xserver-domain-caddy-production}
+  caddy_config:

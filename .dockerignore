@@ -1,0 +1,6 @@
+*
+!go.mod
+!go.sum
+!provider.go
+!dns.go
+!Dockerfile

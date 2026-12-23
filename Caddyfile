@@ -1,0 +1,25 @@
+{
+	admin off
+	persist_config off
+}
+
+*.example.com {
+	tls {
+		issuer acme {
+			dir {$ACME_CA:https://acme-v02.api.letsencrypt.org/directory}
+			email {$ACME_EMAIL}
+			dns xserverdomain
+			disable_http_challenge
+			disable_tlsalpn_challenge
+			propagation_delay 2m
+			propagation_timeout 10m
+		}
+	}
+	@app host app.example.com
+	handle @app {
+		reverse_proxy 192.168.1.10:3000
+	}
+	handle {
+		respond "Not Found" 404
+	}
+}
